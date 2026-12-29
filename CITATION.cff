@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: photo-gate
+abstract: "Tell blurry, dark, washed-out, tiny or over-compressed photos apart from usable ones, without a model or a reference image"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/photo-gate
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

@@ -1,0 +1,48 @@
+[package]
+name = "photo-gate"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Tell blurry, dark, washed-out, tiny or over-compressed photos apart from usable ones, without a model or a reference image"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/photo-gate"
+documentation = "https://docs.rs/photo-gate"
+readme = "README.md"
+keywords = ["image", "quality", "blur", "exposure", "photo"]
+categories = ["multimedia::images", "computer-vision"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["image-025"]
+## Check images from the `image` crate, version 0.25, directly.
+image-025 = ["dep:image"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, optional = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+proptest = "1"
+
+[[example]]
+name = "check"
+required-features = ["image-025"]
+
+[[test]]
+name = "image"
+required-features = ["image-025"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
