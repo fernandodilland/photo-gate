@@ -108,7 +108,7 @@ fn directional_blur(image: &Luma<'_>) -> Option<f32> {
             lost += (sharp - f64::from((smooth[0] - smooth[1]).abs())).max(0.0);
         }
     }
-    (before > 0.0).then(|| ((before - lost) / before) as f32)
+    (before > 0.0).then_some(((before - lost) / before) as f32)
 }
 
 /// A moving average that repeats the outermost pixels beyond the edge.
